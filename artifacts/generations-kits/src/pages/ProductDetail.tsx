@@ -137,18 +137,18 @@ export function ProductDetail() {
               />
               {/* Zoom btn */}
               <button onClick={() => setLightbox(true)}
-                className="absolute bottom-3 end-3 w-9 h-9 rounded-xl bg-background/80 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors">
+                className="absolute bottom-3 end-3 w-9 h-9 rounded-xl bg-card/90 flex items-center justify-center hover:bg-card transition-colors">
                 <ZoomIn className="w-4 h-4" />
               </button>
               {/* Nav arrows */}
               {jersey.images.length > 1 && (
                 <>
                   <button onClick={() => setImgIndex(i => (i - 1 + jersey.images.length) % jersey.images.length)}
-                    className="absolute start-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-background/80 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors opacity-0 group-hover:opacity-100">
+                    className="absolute start-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-card/90 flex items-center justify-center hover:bg-card transition-colors opacity-0 group-hover:opacity-100">
                     <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button onClick={() => setImgIndex(i => (i + 1) % jersey.images.length)}
-                    className="absolute end-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-background/80 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors opacity-0 group-hover:opacity-100 me-10">
+                    className="absolute end-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-card/90 flex items-center justify-center hover:bg-card transition-colors opacity-0 group-hover:opacity-100 me-10">
                     <ChevronRight className="w-5 h-5" />
                   </button>
                 </>
@@ -490,7 +490,7 @@ export function ProductDetail() {
       </div>
 
       {/* ── STICKY MOBILE BAR ── */}
-      <div className="fixed bottom-0 inset-x-0 md:hidden bg-card/95 backdrop-blur-md border-t border-border p-3 z-30 flex gap-2">
+      <div className="fixed bottom-0 inset-x-0 md:hidden bg-card border-t border-border p-3 z-30 flex gap-2">
         <div className="flex-1">
           <p className="text-xs text-muted-foreground line-clamp-1">{jersey.name}</p>
           <p className="font-black text-primary">{fmt(jersey.price)}</p>

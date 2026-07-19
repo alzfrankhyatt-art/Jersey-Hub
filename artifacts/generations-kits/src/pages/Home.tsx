@@ -174,13 +174,9 @@ export function Home() {
         </div>
 
         {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
           <ChevronDown className="w-6 h-6 text-muted-foreground" />
-        </motion.div>
+        </div>
       </section>
 
       {/* ── FEATURED ── */}
@@ -189,7 +185,7 @@ export function Home() {
       )}
 
       {/* ── SEARCH & FILTER BAR ── */}
-      <div ref={gridRef} className="sticky top-[72px] z-30 bg-background/90 backdrop-blur-xl border-b border-border">
+      <div ref={gridRef} className="sticky top-[72px] z-30 bg-background border-b border-border">
         <div className="max-w-7xl mx-auto px-4 py-3">
           {/* Search row */}
           <div className="flex gap-2">

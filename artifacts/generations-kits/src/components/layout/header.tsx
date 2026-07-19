@@ -94,7 +94,7 @@ export function Header() {
   const Overlay = ({ onClose }: { onClose: () => void }) => (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+      className="fixed inset-0 bg-black/70 z-50"
       onClick={onClose}
     />
   );
@@ -102,10 +102,10 @@ export function Header() {
   return (
     <>
       <header className={cn(
-        'fixed top-0 inset-x-0 z-40 h-[72px] transition-all duration-300',
+        'fixed top-0 inset-x-0 z-40 h-[72px] transition-colors duration-300',
         scrolled
-          ? 'bg-background/90 backdrop-blur-xl border-b border-border shadow-lg'
-          : 'bg-background/70 backdrop-blur-md'
+          ? 'bg-background border-b border-border shadow-lg'
+          : 'bg-background/95'
       )}>
         <div className="h-full max-w-7xl mx-auto px-4 flex items-center gap-3">
           {/* Logo */}

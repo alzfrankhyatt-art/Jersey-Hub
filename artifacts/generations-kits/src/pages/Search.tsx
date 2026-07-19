@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useSearch, useLocation } from 'wouter';
-import { motion } from 'framer-motion';
 import { Search as SearchIcon, SlidersHorizontal, X, ChevronDown, Filter } from 'lucide-react';
 import { useAppContext } from '@/hooks/use-app-context';
 import { t } from '@/lib/translations';
@@ -266,13 +265,8 @@ export function Search() {
             ) : (
               <>
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
-                  {displayed.map((j, i) => (
-                    <motion.div key={j.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: Math.min((i % PAGE_SIZE) * 0.02, 0.4) }}>
-                      <ProductCard jersey={j} />
-                    </motion.div>
+                  {displayed.map((j) => (
+                    <ProductCard key={j.id} jersey={j} />
                   ))}
                 </div>
                 {hasMore && (

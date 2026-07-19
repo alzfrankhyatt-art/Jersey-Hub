@@ -87,7 +87,7 @@ export function ProductCard({ jersey, className }: ProductCardProps) {
           <button
             onClick={() => toggleWishlist(jersey.id)}
             className={cn(
-              'absolute top-2 end-2 w-8 h-8 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center transition-all duration-200',
+              'absolute top-2 end-2 w-8 h-8 rounded-full bg-card/90 flex items-center justify-center transition-colors duration-200',
               inWish ? 'text-red-500' : 'text-muted-foreground hover:text-foreground'
             )}
             aria-label="Toggle wishlist"
@@ -99,7 +99,7 @@ export function ProductCard({ jersey, className }: ProductCardProps) {
           <button
             onClick={() => toggleCompare(jersey.id)}
             className={cn(
-              'absolute bottom-2 end-2 w-8 h-8 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center transition-all duration-200',
+              'absolute bottom-2 end-2 w-8 h-8 rounded-full bg-card/90 flex items-center justify-center transition-colors duration-200',
               inComp ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
             )}
             aria-label="Compare"
@@ -115,7 +115,7 @@ export function ProductCard({ jersey, className }: ProductCardProps) {
           )}>
             <button
               onClick={() => setQuickViewOpen(true)}
-              className="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold text-white bg-white/20 backdrop-blur-sm rounded-xl hover:bg-white/30 transition-colors"
+              className="flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold text-white bg-black/40 rounded-xl hover:bg-black/60 transition-colors"
             >
               <Eye className="w-3.5 h-3.5" />
               {t[lang].quick_view}
@@ -198,7 +198,7 @@ export function ProductCard({ jersey, className }: ProductCardProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75"
             onClick={() => setQuickViewOpen(false)}
           >
             <motion.div
