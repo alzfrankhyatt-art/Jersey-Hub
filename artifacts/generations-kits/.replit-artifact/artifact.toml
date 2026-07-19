@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Generations Kits"
+version = "1.0.0"
+id = "artifacts/generations-kits"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19632
+
+[services.development]
+run = "pnpm --filter @workspace/generations-kits run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/generations-kits", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/generations-kits/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19632"
+BASE_PATH = "/"

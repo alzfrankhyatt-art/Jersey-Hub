@@ -1,0 +1,2 @@
+- [Generations Kits architecture](gk-architecture.md) — Full-stack SPA: React+Vite+Tailwind4, wouter routes, all data static PRNG. WhatsApp +213791933242 is THE checkout method.
+- [ProductCard hovered bug](product-card-hovered.md) — `hovered` state must be declared in ProductCard; onMouseEnter/Leave on wrapper div.
