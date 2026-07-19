@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { cn } from '@/lib/utils';
 
 export function FloatingButtons() {
   const [showTop, setShowTop] = useState(false);
@@ -17,20 +15,23 @@ export function FloatingButtons() {
 
   return (
     <div className="fixed bottom-6 end-5 z-45 flex flex-col items-center gap-3">
-      <AnimatePresence>
-        {showTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.5 }}
-            onClick={scrollTop}
-            className="w-11 h-11 bg-secondary border border-border rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors duration-200"
-            aria-label="Back to top"
-          >
-            <ChevronUp className="w-5 h-5" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {/* Scroll-to-top — pure CSS opacity transition, no Framer Motion.
+          motion.button with scale:0.5→1 + AnimatePresence was promoting this
+          fixed element to a GPU compositor layer on every scroll past 300px,
+          causing horizontal seam lines against scrolling page content. */}
+      <button
+        onClick={scrollTop}
+        aria-label="Back to top"
+        style={{
+          opacity: showTop ? 1 : 0,
+          transform: showTop ? 'scale(1)' : 'scale(0.5)',
+          pointerEvents: showTop ? 'auto' : 'none',
+          transition: 'opacity 0.2s ease, transform 0.2s ease',
+        }}
+        className="w-11 h-11 bg-secondary border border-border rounded-full flex items-center justify-center shadow-lg hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors duration-200"
+      >
+        <ChevronUp className="w-5 h-5" />
+      </button>
 
       {/* WhatsApp FAB */}
       <a
