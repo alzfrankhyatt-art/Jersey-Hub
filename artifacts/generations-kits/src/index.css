@@ -132,7 +132,9 @@ html.light-mode,
   * { @apply border-border; }
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    overflow-x: hidden;
+    /* overflow: clip instead of overflow: hidden — clip does NOT create a scroll container,
+       so position:sticky works correctly on iOS Safari. hidden would break sticky. */
+    overflow-x: clip;
     min-height: 100dvh;
   }
   img { max-width: 100%; height: auto; display: block; }
@@ -162,13 +164,18 @@ html.light-mode,
     background-clip: text;
   }
 
+  /* contain: layout style — limits reflow/style scope per card.
+     Prevents each card's stacking context from creating independent compositor
+     layer boundaries that cause tile seam glitch lines during mobile scroll. */
   .card-hover {
-    /* Use transition-transform only — transition-all on mobile is expensive
-       and causes scroll jank by triggering paint on every scroll frame */
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    contain: layout style;
   }
-  /* Hover lift only on devices that truly support hover (not touch screens) */
+  /* Hover lift only on pointer devices — transition:transform inside the
+     media query so mobile cards never get a "hot" transform compositor layer */
   @media (hover: hover) and (pointer: fine) {
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
     .card-hover:hover {
       transform: translateY(-4px);
       box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
@@ -257,6 +264,7 @@ html.light-mode,
   /* Card */
   .card-base {
     @apply bg-card border border-border rounded-2xl overflow-hidden;
+    contain: layout style;
   }
 
   /* Section title */

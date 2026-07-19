@@ -185,7 +185,8 @@ export function Home() {
       )}
 
       {/* ── SEARCH & FILTER BAR ── */}
-      <div ref={gridRef} className="sticky top-[72px] z-30 bg-background border-b border-border">
+      {/* sm:sticky — non-sticky on mobile eliminates the compositor seam line */}
+      <div ref={gridRef} className="sm:sticky sm:top-[72px] sm:z-30 bg-background border-b border-border">
         <div className="max-w-7xl mx-auto px-4 py-3">
           {/* Search row */}
           <div className="flex gap-2">

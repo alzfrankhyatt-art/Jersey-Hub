@@ -54,14 +54,15 @@ export function ProductCard({ jersey, className }: ProductCardProps) {
         {/* Image */}
         <div className="relative aspect-[4/5] overflow-hidden bg-muted/40">
           <Link href={`/jersey/${jersey.id}`} className="block w-full h-full">
-            {/* Primary image — hidden on desktop hover when secondary exists */}
+            {/* Primary image — crossfade on desktop hover only (md:transition-opacity avoids
+                GPU layer promotion on mobile which causes compositor tile glitches) */}
             <img
               src={jersey.images[0]}
               alt={jersey.name}
               loading="lazy"
               className={cn(
-                'w-full h-full object-cover transition-opacity duration-500',
-                jersey.images[1] ? 'opacity-100 md:group-hover:opacity-0' : 'opacity-100'
+                'w-full h-full object-cover',
+                jersey.images[1] ? 'md:transition-opacity md:duration-500 opacity-100 md:group-hover:opacity-0' : 'opacity-100'
               )}
             />
             {/* Secondary image — desktop crossfade only */}
@@ -70,7 +71,7 @@ export function ProductCard({ jersey, className }: ProductCardProps) {
                 src={jersey.images[1]}
                 alt={jersey.name}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 md:group-hover:opacity-100"
+                className="absolute inset-0 w-full h-full object-cover md:transition-opacity md:duration-500 opacity-0 md:group-hover:opacity-100"
               />
             )}
           </Link>
